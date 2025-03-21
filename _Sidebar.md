@@ -1,5 +1,5 @@
-[Home](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki)
-[Development](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki)
-  - Software Requirements
-  - Learning Environment Set Up
-  - Development Environment Set UP
+- [Home](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki)
+- [Development](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki)
+  - [Software Requirements](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki/Development:Software-Requirements)
+  - [Learning Environment Set Up](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki/Development:Learning-Environment-Set-Up)
+  - [Development Environment Set UP](https://github.com/Ekiree-Technology/ekiree-dashboard/wiki/Development:Learning-Environment-Set-Up)
