@@ -27,76 +27,27 @@ nix develop
 
 # 2: Set up Secrets
 
-Make sure that you have the `nix` package manager and the `sops` program installed
+Make sure that you have the `nix` package manager installed
 
-Generate an AGE key for the sops  program by running the following command
-``` bash 
-nix shell nixpkgs#age -c age-keygen -o ~/.config/sops/age/keys.txt
-```
-
-in Ubuntu, make `~/.config/sops/age/`, in age directory run following:
-
-``` bash
-nix shell nixpkgs#age -c age-keygen -o ~/.config/sops/age/keys.txt
-```
-
-Generate a public version of your key with the following command
-``` bash 
-nix shell nixpkgs#age -c age-keygen -y ~/.config/sops/age/keys.txt 
-```
-
-Create a .sops.yaml file in the ekiree-Dashboard home directory with the following code
-``` yaml
-keys:
-  - &primary age<your public key>
-creation_rules:
-  - path_regex: secrets/secrets.json$
-  key_groups:
-  - age:
-    - *primary
-```
-
-update the key in .sops.yaml
-
-At this point, your dashbaord directory should look like this
-```
-dashboard
-|- WSP-Dashboard
-|- media
-|- static
-|- configuration.nix
-|- .sops.yaml
-|- secrets/
-```
-
-Navigate to the secrets directory of the dashboard project
-``` bash
- cd ~/dashboard/ekiree-Dashboard/secrets
-```
+Create ".env" file and populate it with the follwoing secrets
 
 Take a look at the example-secrets.json file
-``` json
-{
-        "poetfolio_secret_key": "example key",
-        "poetfolio_production": "",
-        "poetfolio_db_name": "example db name",
-        "poetfolio_db_user": "example db user",
-        "poetfolio_db_password": "example db password",
-        "poetfolio_static": "example static directory location",
-        "poetfolio_media": "example media directory location",
-        "poetfolio_email_host": "example email server host",
-        "poetfolio_email_user": "example emal server user",
-        "poetfolio_email_password": "example email server password"
-}
+``` dotenv
+``` dotenv
+POETFOLIO_SECRET_KEY=your_secret_key_here
+POETFOLIO_PRODUCTION=false
+POETFOLIO_DB_NAME=your_db_name
+POETFOLIO_DB_USER=your_db_user
+POETFOLIO_DB_PASSWORD=your_db_password
+POETFOLIO_DB_HOST=localhost
+POETFOLIO_STATIC=/path/to/static
+POETFOLIO_MEDIA=/path/to/media
+POETFOLIO_EMAIL_HOST=smtp.example.com
+POETFOLIO_EMAIL_USER=your_email_user
+POETFOLIO_EMAIL_PASSWORD=your_email_password
 ```
 
-Run the following command to activate the sops program
-``` bash
-sops secrets.json
-```
-
-Create a secrets.json file with the same keys as the example-secrets.json file. Replace all of the values with the configurations needed for your development environment.
-
+When you load your development environment with the command `nix develop` you secrets should be automatically loaded in.
 
 # 3: Database Configuration
 
