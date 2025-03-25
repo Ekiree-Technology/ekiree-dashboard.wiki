@@ -33,7 +33,6 @@ Create ".env" file and populate it with the follwoing secrets
 
 Take a look at the example-secrets.json file
 ``` dotenv
-``` dotenv
 POETFOLIO_SECRET_KEY=your_secret_key_here
 POETFOLIO_PRODUCTION=false
 POETFOLIO_DB_NAME=your_db_name
